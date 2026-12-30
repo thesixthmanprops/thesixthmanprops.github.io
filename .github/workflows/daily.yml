@@ -29,7 +29,7 @@ jobs:
           key: nba-cache-${{ github.run_id }}
           restore-keys: nba-cache-
       - run: pip install -r requirements.txt
-      - run: python pipeline.py
+      - run: python pipeline.py --no-refresh
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       - run: python publish.py
