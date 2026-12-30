@@ -1,30 +1,30 @@
 {
   "PTS": {
-    "median_mae_rot": 4.833489814020683,
+    "median_mae_rot": 4.841209211957205,
     "baseline_mae_rot": 4.982741721388574,
-    "coverage_80": 0.7743850720949957,
-    "brier_model": 0.239024787268262,
+    "coverage_80": 0.7718405428329093,
+    "brier_model": 0.23871381743077483,
     "brier_coinflip": 0.25
   },
   "REB": {
-    "median_mae_rot": 1.914863345815308,
+    "median_mae_rot": 1.9154573519301452,
     "baseline_mae_rot": 1.987640540801885,
-    "coverage_80": 0.7738196211478654,
-    "brier_model": 0.23490372385165373,
+    "coverage_80": 0.7678823862029969,
+    "brier_model": 0.2350525699659399,
     "brier_coinflip": 0.25
   },
   "AST": {
-    "median_mae_rot": 1.413808636457077,
+    "median_mae_rot": 1.4159495223932999,
     "baseline_mae_rot": 1.4638073554447932,
-    "coverage_80": 0.8901611535199322,
-    "brier_model": 0.2327563699076247,
+    "coverage_80": 0.8969465648854962,
+    "brier_model": 0.23268848753889013,
     "brier_coinflip": 0.25
   },
   "FG3M": {
-    "median_mae_rot": 0.9450135133904431,
+    "median_mae_rot": 0.9422718742870573,
     "baseline_mae_rot": 0.9963710658098697,
-    "coverage_80": 0.9020356234096693,
-    "brier_model": 0.21025021765005672,
+    "coverage_80": 0.9007633587786259,
+    "brier_model": 0.2099371741482659,
     "brier_coinflip": 0.25
   }
 }
