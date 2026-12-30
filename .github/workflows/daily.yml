@@ -32,7 +32,7 @@ jobs:
       - run: python pipeline.py --no-refresh
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-      - run: python publish.py
+      - run: python publish.py --no-refresh
         env:
           SITE_NAME: ${{ vars.SITE_NAME }}
           SITE_URL: ${{ vars.SITE_URL }}
