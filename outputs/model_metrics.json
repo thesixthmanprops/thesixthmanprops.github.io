@@ -1,0 +1,30 @@
+{
+  "PTS": {
+    "median_mae_rot": 4.833489814020683,
+    "baseline_mae_rot": 4.982741721388574,
+    "coverage_80": 0.7743850720949957,
+    "brier_model": 0.239024787268262,
+    "brier_coinflip": 0.25
+  },
+  "REB": {
+    "median_mae_rot": 1.914863345815308,
+    "baseline_mae_rot": 1.987640540801885,
+    "coverage_80": 0.7738196211478654,
+    "brier_model": 0.23490372385165373,
+    "brier_coinflip": 0.25
+  },
+  "AST": {
+    "median_mae_rot": 1.413808636457077,
+    "baseline_mae_rot": 1.4638073554447932,
+    "coverage_80": 0.8901611535199322,
+    "brier_model": 0.2327563699076247,
+    "brier_coinflip": 0.25
+  },
+  "FG3M": {
+    "median_mae_rot": 0.9450135133904431,
+    "baseline_mae_rot": 0.9963710658098697,
+    "coverage_80": 0.9020356234096693,
+    "brier_model": 0.21025021765005672,
+    "brier_coinflip": 0.25
+  }
+}

@@ -1,0 +1,52 @@
+name: daily-props
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: daily
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data
+            models
+          key: nba-cache-${{ github.run_id }}
+          restore-keys: nba-cache-
+      - run: pip install -r requirements.txt
+      - run: python pipeline.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      - run: python publish.py
+        env:
+          SITE_NAME: ${{ vars.SITE_NAME }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          AFFILIATE_NOTE: ${{ vars.AFFILIATE_NOTE }}
+      - name: Commit results
+        run: |
+          git config user.name "props-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add outputs
+          git commit -m "Daily props update" || echo "No changes"
+          git pull --rebase
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
